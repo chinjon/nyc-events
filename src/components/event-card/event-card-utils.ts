@@ -1,3 +1,29 @@
+export function getEventLocation(location?: string | null, borough?: string) {
+  const raw = location?.trim();
+  if (!raw || !/[^,\s]/.test(raw)) return;
+
+  // Permits can list landmarks and closures, not necessarily in parade order.
+  const parts = raw.split(",");
+  let label = raw;
+  let mapLocation = raw;
+  for (const part of parts) {
+    const segment = part.trim().replace(/\s+/g, " ");
+    const match = segment.match(/^(.+?) between (.+?) and (.+)$/i);
+    if (!match) continue;
+
+    const [, street, from, to] = match;
+    label = `${street} between ${from} and ${to}`;
+    mapLocation = `${street} & ${from}`;
+    break;
+  }
+
+  return {
+    label,
+    mapQuery: [mapLocation, borough?.trim()].filter(Boolean).join(", "),
+    fullLocation: parts.length > 1 && label !== raw ? raw : undefined,
+  };
+}
+
 export const boroughBadgeStyle = (borough: string) => {
   const boroughNormalized = borough.toLowerCase();
 

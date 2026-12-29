@@ -1,7 +1,7 @@
 ---
 const { eventInfo } = Astro.props;
 import { format } from "date-fns";
-import { boroughBadgeStyle } from "./event-card-utils";
+import { boroughBadgeStyle, getEventLocation } from "./event-card-utils";
 import {
   Card,
   CardDescription,
@@ -23,6 +23,7 @@ const dateYear = format(startDate, "yyyy");
 
 const startTime = format(startDate, "p");
 const endTime = format(endDate, "p");
+const location = getEventLocation(eventInfo.event_location, eventInfo.event_borough);
 ---
 
 <Card>
@@ -36,23 +37,35 @@ const endTime = format(endDate, "p");
     <p class="text-lg font-semibold text-pretty text-balance">
       {eventInfo.event_name}
     </p>
-    <Separator />
-    <span>
-      📍
-      <a
-        class="text-[15px] text-pretty underline text-blue-400 visited:text-purple-400"
-        href=`https://www.google.com/maps/search/${encodeURIComponent(eventInfo.event_location?.split(",")[0] + "," + eventInfo.event_borough)}`
-        target="_blank"
-        rel="noopener"
-      >
-        {eventInfo.event_location?.split(",")[0]}
-      </a>
-    </span>
+    {location && (
+      <>
+        <Separator />
+        <span>
+          📍
+          <a
+            class="text-[15px] text-pretty underline text-blue-400 visited:text-purple-400"
+            href={`https://www.google.com/maps/search/${encodeURIComponent(location.mapQuery)}`}
+            target="_blank"
+            rel="noopener"
+          >
+            {location.label}
+          </a>
+        </span>
+        {location.fullLocation && (
+          <details class="text-sm">
+            <summary class="cursor-pointer">Full permit location</summary>
+            <p class="mt-2">{location.fullLocation}</p>
+          </details>
+        )}
+      </>
+    )}
   </CardContent>
   <CardFooter className="flex flex-row gap-2">
-    <Badge className={cn(boroughBadgeStyle(eventInfo.event_borough))}>
-      {eventInfo.event_borough}
-    </Badge>
+    {eventInfo.event_borough && (
+      <Badge className={cn(boroughBadgeStyle(eventInfo.event_borough))}>
+        {eventInfo.event_borough}
+      </Badge>
+    )}
     <!-- <Badge>{eventInfo.event_type}</Badge> -->
   </CardFooter>
 </Card>
