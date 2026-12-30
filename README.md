@@ -41,3 +41,16 @@ npm install
 
 npm run dev
 ```
+
+## Smoke tests
+
+After `npm install`, install Chromium once and run the Playwright tests:
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright starts Astro on `http://127.0.0.1:4321` or reuses a local server on that port. Set `PLAYWRIGHT_BASE_URL` to check an existing preview or deployment instead. To use an installed Google Chrome, set `PLAYWRIGHT_CHANNEL=chrome` and skip the Chromium download.
+
+The browser checks the page, the dataset update date and either the event count and cards or the empty state. Astro fetches the data on the server, so two separate tests also request the parade list and dataset metadata directly from NYC Open Data. These are live checks and require network access.
