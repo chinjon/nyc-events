@@ -56,3 +56,7 @@ dist-ssr
 .wrangler/
 worker-configuration.d.ts
 .cloudflare/*
+
+# Playwright
+/test-results/
+/playwright-report/

@@ -6,13 +6,9 @@ import DatasetMetadata from '../components/dataset-metadata/DatasetMetadata.astr
 import Footer from '../components/footer/Footer.astro';
 import ScrollToTopButton from '../components/scroll-to-top/ScrollToTopButton.astro';
 
-import createApiQuery from "../core/utils/create-api-query";
-const baseApiUrl = "https://data.cityofnewyork.us/resource/tvpp-9vvx.json";
+import { eventsUrl } from "../core/nyc-open-data";
 
-const requestQuery = createApiQuery({ limit: "100" });
-const reqUrl = encodeURI(`${baseApiUrl}${requestQuery}`);
-
-const response = await fetch(reqUrl);
+const response = await fetch(eventsUrl());
 const data = await response.json() as any;
 ---
 
